@@ -1,6 +1,7 @@
 // Comandos
+use crate::data::insultos::get_insulto;
 use poise::serenity_prelude as serenity;
-use poise::serenity_prelude::Mentionable;
+
 
 pub struct Data {}
 type Error = Box<dyn std::error::Error + Send + Sync>;
@@ -9,13 +10,15 @@ type Context<'a> = poise::Context<'a, Data, Error>;
 ///Responde Pong!
 #[poise::command(slash_command)]
 pub async fn ping(ctx: Context<'_>) -> Result<(), Error> {
-
     let start = std::time::Instant::now();
     let msg = ctx.say("Calculando ping...").await?;
     let ping = start.elapsed().as_millis();
 
-    msg.edit(ctx, poise::CreateReply::default().content(format!("Pong! Latencia: {}ms", ping)))
-        .await?;
+    msg.edit(
+        ctx,
+        poise::CreateReply::default().content(format!("Pong! Latencia: {}ms", ping)),
+    )
+    .await?;
 
     Ok(())
 }
@@ -24,11 +27,14 @@ pub async fn ping(ctx: Context<'_>) -> Result<(), Error> {
 #[poise::command(slash_command)]
 pub async fn insultar(
     ctx: Context<'_>,
-    #[description= "Selecciona un usuario"]
-    user: serenity::User) -> Result<(), Error> {
+    #[description = "Selecciona un usuario"] user: serenity::User,
+) -> Result<(), Error> {
 
-    ctx.say(format!("Chupalo {}", user.mention())).await?;
+    let insulto = get_insulto();
+    let msg = insulto.replace("{user}", &user.to_string());
 
+    ctx.say(format!("{}",msg)).await?;
+    
     Ok(())
 }
 
