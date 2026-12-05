@@ -19,7 +19,7 @@ async fn main() {
 
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
-            commands: vec![commands::ping(), commands::dado()],
+            commands: vec![commands::ping(), commands::dado(), commands::insultar()],
             ..Default::default()})
         .setup(|ctx, ready, framework| {
             Box::pin(async move {
