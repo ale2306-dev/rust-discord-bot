@@ -20,7 +20,7 @@ async fn main() {
 
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
-            commands: vec![commands::ping(), commands::dado(), commands::insultar()],
+            commands: vec![commands::ping(), commands::dado(), commands::coñete(),commands::insultar(), commands::ruleta()],
             ..Default::default()})
         .setup(|ctx, ready, framework| {
             Box::pin(async move {
@@ -43,7 +43,7 @@ async fn main() {
         }
         Err(err) => panic!("Error al levantar el cliente: {}", err),
     };
-
+    
     match client.start().await {
         Ok(()) => (),
         Err(err) => panic!("Error en ejecución: {}", err),
